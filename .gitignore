@@ -1,0 +1,47 @@
+# Node modules
+node_modules/
+
+# Database files (don't commit local database)
+*.db
+marketplace.db
+
+# Environment variables
+.env
+.env.local
+
+# Uploaded files (user-generated content)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Build files (if any)
+dist/
+build/
+
+# Testing
+coverage/
+
+# Utility scripts (optional)
+check-orphans.js
