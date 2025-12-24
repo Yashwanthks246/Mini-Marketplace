@@ -157,17 +157,21 @@ router.post('/', requireSeller, upload.single('image'), (req, res) => {
 
 // GET /api/products - Get all products with optional search and filters
 // Only shows ACTIVE products from SELLER accounts in public listings
+// FEATURE 5: Auto-expiry - excludes products older than 30 days
 router.get('/', (req, res) => {
     const { search, category, sort } = req.query;
 
     // Build dynamic SQL query based on filters
     // Filter to show only active products from sellers (enforce data integrity)
+    // FEATURE 5: Exclude expired products (older than 30 days)
     let query = `
-        SELECT p.*, u.username 
+        SELECT p.*, u.username,
+               (SELECT COUNT(*) FROM products WHERE user_id = p.user_id AND status = 'active') as seller_product_count
         FROM products p 
         JOIN users u ON p.user_id = u.id 
         WHERE p.status = 'active' 
         AND u.role = 'seller'
+        AND julianday('now') - julianday(p.created_at) <= 30
     `;
     const params = [];
 
@@ -211,11 +215,18 @@ router.get('/', (req, res) => {
 
 // GET /api/products/my - Get products posted by logged-in user (SELLER ONLY)
 // Shows ALL products (active and inactive) for the seller
+// FEATURE 5: Also shows expired products (with flag for reactivation)
 router.get('/my', requireSeller, (req, res) => {
     const userId = req.session.userId;
 
     const query = `
-        SELECT * FROM products 
+        SELECT *,
+               (julianday('now') - julianday(created_at)) as days_old,
+               CASE 
+                   WHEN status = 'active' AND (julianday('now') - julianday(created_at)) > 30 THEN 'expired'
+                   ELSE status
+               END as display_status
+        FROM products 
         WHERE user_id = ? 
         ORDER BY created_at DESC
     `;
@@ -238,6 +249,7 @@ router.get('/my', requireSeller, (req, res) => {
 
 // PUT /api/products/:id/status - Update product status (SELLER ONLY)
 // Only the owner can change their product status
+// FEATURE 5: Allow reactivation of expired products
 router.put('/:id/status', requireSeller, (req, res) => {
     const productId = req.params.id;
     const userId = req.session.userId;
@@ -271,9 +283,15 @@ router.put('/:id/status', requireSeller, (req, res) => {
             });
         }
 
-        // Update product status
-        const updateQuery = `UPDATE products SET status = ? WHERE id = ?`;
-        db.prepare(updateQuery).run(status, productId);
+        // FEATURE 5: If reactivating, update created_at to current date (reset expiry timer)
+        if (status === 'active' && product.status === 'inactive') {
+            const updateQuery = `UPDATE products SET status = ?, created_at = CURRENT_TIMESTAMP WHERE id = ?`;
+            db.prepare(updateQuery).run(status, productId);
+        } else {
+            // Normal status update
+            const updateQuery = `UPDATE products SET status = ? WHERE id = ?`;
+            db.prepare(updateQuery).run(status, productId);
+        }
 
         res.json({ 
             success: true, 
@@ -363,6 +381,62 @@ router.get('/:id', (req, res) => {
         return res.status(500).json({ 
             success: false, 
             message: 'Error fetching product' 
+        });
+    }
+});
+
+// GET /api/products/:id/details - Get product with additional analysis
+// FEATURE 2: Seller trust level (product count)
+// FEATURE 3: Price fairness indicator (category average)
+// FIX ISSUE 4: Protect route - buyers only
+router.get('/:id/details', requireBuyer, (req, res) => {
+    const productId = req.params.id;
+
+    try {
+        // Get product details with seller info
+        const productQuery = `
+            SELECT p.*, u.username,
+                   (SELECT COUNT(*) FROM products WHERE user_id = p.user_id AND status = 'active') as seller_product_count
+            FROM products p 
+            JOIN users u ON p.user_id = u.id 
+            WHERE p.id = ?
+            AND u.role = 'seller'
+        `;
+        
+        const product = db.prepare(productQuery).get(productId);
+
+        if (!product) {
+            return res.status(404).json({ 
+                success: false, 
+                message: 'Product not found' 
+            });
+        }
+
+        // FEATURE 3: Calculate category average price for price fairness indicator
+        const avgPriceQuery = `
+            SELECT AVG(price) as average_price
+            FROM products p
+            JOIN users u ON p.user_id = u.id
+            WHERE p.category = ?
+            AND p.status = 'active'
+            AND u.role = 'seller'
+            AND p.id != ?
+        `;
+        
+        const avgPriceResult = db.prepare(avgPriceQuery).get(product.category, productId);
+        // FIX ISSUE 5: Ensure average price is properly calculated and returned
+        const categoryAveragePrice = avgPriceResult?.average_price || 0;
+
+        res.json({ 
+            success: true, 
+            product,
+            categoryAveragePrice: parseFloat(categoryAveragePrice)
+        });
+    } catch (err) {
+        console.error('Error fetching product details:', err.message);
+        return res.status(500).json({ 
+            success: false, 
+            message: 'Error fetching product details' 
         });
     }
 });

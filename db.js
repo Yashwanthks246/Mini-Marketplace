@@ -52,6 +52,37 @@ async function initDatabase() {
     `);
     console.log('Products table ready');
 
+    // Create messages table for buyer-seller communication
+    db.run(`
+        CREATE TABLE IF NOT EXISTS messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            product_id INTEGER NOT NULL,
+            sender_id INTEGER NOT NULL,
+            receiver_id INTEGER NOT NULL,
+            message TEXT NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            deleted_by_buyer INTEGER DEFAULT 0,
+            deleted_by_seller INTEGER DEFAULT 0,
+            FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+            FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+            FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
+        )
+    `);
+    
+    // Add soft delete columns if they don't exist (for existing databases)
+    try {
+        db.run(`ALTER TABLE messages ADD COLUMN deleted_by_buyer INTEGER DEFAULT 0`);
+    } catch (e) {
+        // Column already exists
+    }
+    try {
+        db.run(`ALTER TABLE messages ADD COLUMN deleted_by_seller INTEGER DEFAULT 0`);
+    } catch (e) {
+        // Column already exists
+    }
+    
+    console.log('Messages table ready');
+
     // Migration: Add image column if it doesn't exist (for existing databases)
     try {
         const tableInfo = db.exec("PRAGMA table_info(products)");

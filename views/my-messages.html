@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Messages - Mini Marketplace</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🛒 Mini Marketplace</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li id="sellLink"><a href="/add-product">Sell Product</a></li>
+                <li id="myProductsLink"><a href="/my-products">My Products</a></li>
+                <li><a href="/my-messages" class="active">My Messages</a></li>
+                <li id="authLinks">
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                </li>
+                <li id="logoutLink" style="display: none;">
+                    <span id="usernameDisplay"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </li>
+                <li>
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- My Messages Section -->
+    <main class="container">
+        <section class="my-messages-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; font-weight: 700; color: var(--text-primary);">💬 My Conversations</h2>
+            
+            <div id="conversationsContainer">
+                <!-- Conversations will be loaded here -->
+                <p class="loading">Loading your conversations...</p>
+            </div>
+        </section>
+
+        <!-- Conversation Details Modal -->
+        <div id="conversationModal" style="display: none;"></div>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-brand">🛒 Mini Marketplace</p>
+                <p>&copy; 2025 Mini Second-Hand Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
