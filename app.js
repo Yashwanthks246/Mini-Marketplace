@@ -105,9 +105,14 @@ function startServer() {
         });
     });
 
-    // Start server
-    app.listen(PORT, () => {
-        console.log(`✅ Server running on http://localhost:${PORT}`);
-        console.log(`📦 Marketplace is ready!`);
-    });
+    // Start server (only in development)
+    if (process.env.NODE_ENV !== 'production') {
+        app.listen(PORT, () => {
+            console.log(`✅ Server running on http://localhost:${PORT}`);
+            console.log(`📦 Marketplace is ready!`);
+        });
+    }
 }
+
+// Export for Vercel serverless
+module.exports = app;
