@@ -6,7 +6,7 @@ const path = require('path');
 const { initDatabase } = require('./db'); // Initialize database
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Initialize database before starting server
 initDatabase().then(() => {
@@ -32,13 +32,13 @@ function startServer() {
     // Session configuration for user authentication
     // Secret should be changed in production
     app.use(session({
-        secret: 'your-secret-key-change-in-production', // Change this in production!
+        secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
         resave: false,
         saveUninitialized: false,
         cookie: {
             maxAge: 1000 * 60 * 60 * 24, // 24 hours
             httpOnly: true,
-            secure: false // Set to true in production with HTTPS
+            secure: process.env.NODE_ENV === 'production' // Enable in production with HTTPS
         }
     }));
 
@@ -105,13 +105,12 @@ function startServer() {
         });
     });
 
-    // Start server (only in development)
-    if (process.env.NODE_ENV !== 'production') {
-        app.listen(PORT, () => {
-            console.log(`✅ Server running on http://localhost:${PORT}`);
-            console.log(`📦 Marketplace is ready!`);
-        });
-    }
+    // Start server
+    app.listen(PORT, () => {
+        console.log(`✅ Server running on port ${PORT}`);
+        console.log(`📦 Marketplace is ready!`);
+        console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+    });
 }
 
 // Export for Vercel serverless

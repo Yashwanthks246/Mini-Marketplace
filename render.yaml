@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mini-marketplace
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: marketplace-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
