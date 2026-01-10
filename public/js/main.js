@@ -1498,6 +1498,16 @@ async function showProductDetails(productId) {
         document.body.insertAdjacentHTML('beforeend', modalHTML);
         document.body.style.overflow = 'hidden';
         
+        // ENHANCEMENT: Add click handler for buyer to preview image in full size
+        if (currentUserRole === 'buyer' && product.image) {
+            const modalImage = document.querySelector('.modal-product-image');
+            if (modalImage && modalImage.tagName === 'IMG') {
+                modalImage.addEventListener('click', function() {
+                    showImagePreview(this.src, product.name);
+                });
+            }
+        }
+        
     } catch (error) {
         console.error('Error showing product details:', error);
         alert('Error loading product details');
@@ -1513,10 +1523,33 @@ function closeProductDetails() {
     }
 }
 
+// ===== IMAGE PREVIEW FEATURE (Buyer Only) =====
+// Show full-size image preview when buyer clicks on product image
+function showImagePreview(imageSrc, altText) {
+    // Create preview modal
+    const previewHTML = `
+        <div class="image-preview-modal" onclick="closeImagePreview()">
+            <span class="image-preview-close">&times;</span>
+            <img src="${imageSrc}" alt="${altText}" onclick="event.stopPropagation()">
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', previewHTML);
+}
+
+// Close image preview modal
+function closeImagePreview() {
+    const previewModal = document.querySelector('.image-preview-modal');
+    if (previewModal) {
+        previewModal.remove();
+    }
+}
+
 // Close modal on Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeProductDetails();
+        closeImagePreview();
     }
 });
 
