@@ -107,9 +107,10 @@ function startServer() {
 
     // Start server
     app.listen(PORT, () => {
-        console.log(`✅ Server running on port ${PORT}`);
+        console.log(`\n✅ Server running successfully!`);
         console.log(`📦 Marketplace is ready!`);
-        console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+        console.log(`🌐 Open in browser: http://localhost:${PORT}`);
+        console.log(`Environment: ${process.env.NODE_ENV || 'development'}\n`);
     });
 }
 
