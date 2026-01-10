@@ -409,8 +409,10 @@ main {
 .products-grid {
     display: grid;
     /* Mobile-friendly responsive grid - automatically fits cards based on screen size */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
+    /* Ensure equal height cards */
+    align-items: stretch;
 }
 
 /* ===== Product Card - Modern Design with Hover Effects ===== */
@@ -423,6 +425,10 @@ main {
     border: 1px solid var(--border-color);
     overflow: hidden;
     animation: fadeInUp 0.5s ease-out;
+    /* Ensure card takes full height in grid */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 @keyframes fadeInUp {
@@ -445,6 +451,10 @@ main {
 /* Product card content wrapper */
 .product-card-content {
     padding: 1.5rem;
+    /* Allow content to grow and fill space */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-card h4 {
@@ -658,11 +668,12 @@ main {
     box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
 }
 
-/* Product Actions Container */
+/* Product Actions Container - UI FIX: Push to bottom */
 .product-actions {
     display: flex;
     gap: 10px;
-    margin-top: 1.25rem;
+    margin-top: auto;
+    padding-top: 1rem;
     flex-wrap: wrap;
 }
 
@@ -1266,8 +1277,9 @@ footer p {
     }
 
     .product-image {
-        height: 200px;
-        min-height: 200px;
+        height: 180px;
+        max-height: 180px;
+        min-height: 180px;
     }
 
     .product-actions {
@@ -1656,8 +1668,9 @@ footer p {
     }
 
     .product-image {
-        height: 180px;
-        min-height: 180px;
+        height: 160px;
+        max-height: 160px;
+        min-height: 160px;
     }
 
     .product-description {
@@ -2059,19 +2072,19 @@ input[type="file"]:hover {
     font-weight: 600;
 }
 
-/* Product image in cards */
+/* Product image in cards - UI FIX: Proper sizing to prevent overflow */
 .product-image {
     width: 100%;
-    height: 240px;
+    height: 200px;
+    max-height: 200px;
+    min-height: 200px;
     object-fit: cover;
     border-radius: 0;
     margin-bottom: 0;
     background-color: var(--input-bg);
     transition: transform 0.3s ease;
-    /* Ensure images are responsive */
-    max-width: 100%;
-    height: auto;
-    min-height: 240px;
+    /* Prevent image overflow */
+    display: block;
 }
 
 .product-card:hover .product-image {
