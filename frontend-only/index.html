@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Marketplace - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🛒 Mini Marketplace</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/add-product" id="sellLink">Sell Product</a></li>
+                <li><a href="/my-products" id="myProductsLink">My Products</a></li>
+                <li><a href="/my-messages" id="myMessagesLink" style="display: none;">My Messages</a></li>
+                <li id="authLinks">
+                    <a href="/login" id="loginLink">Login</a>
+                    <a href="/register" id="registerLink">Register</a>
+                </li>
+                <li id="logoutLink" style="display: none;">
+                    <span id="usernameDisplay"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </li>
+                <li>
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Enhanced Hero Section -->
+        <section class="hero">
+            <h2>Buy & Sell Used Products Easily</h2>
+            <p>Your trusted marketplace for second-hand goods - Find great deals, sell unwanted items!</p>
+            <div class="hero-buttons">
+                <a href="#products" class="hero-btn hero-btn-primary">Browse Products</a>
+                <a href="/add-product" id="heroSellBtn" class="hero-btn hero-btn-secondary" style="display: none;">Sell Product</a>
+            </div>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn">Search</button>
+            </div>
+            
+            <div class="filter-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Books">Books</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter">Sort by:</label>
+                <select id="sortFilter">
+                    <option value="newest">Newest First</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section" id="products">
+            <h3>Latest Products</h3>
+            <div id="productsGrid" class="products-grid">
+                <!-- Products will be loaded here dynamically -->
+                <p class="loading">Loading products...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-brand">🛒 Mini Marketplace</p>
+                <p>&copy; 2025 Mini Second-Hand Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

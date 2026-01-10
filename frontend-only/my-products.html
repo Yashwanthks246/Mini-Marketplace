@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Products - Mini Marketplace</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🛒 Mini Marketplace</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/add-product">Sell Product</a></li>
+                <li><a href="/my-products" class="active">My Products</a></li>
+                <li><a href="/my-messages" id="myMessagesLink" style="display: none;">My Messages</a></li>
+                <li id="logoutLink">
+                    <span id="usernameDisplay"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </li>
+                <li>
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Light/Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- My Products Section -->
+    <main class="container">
+        <section class="my-products-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; font-weight: 700; color: var(--text-primary);">My Listed Products</h2>
+            
+            <div id="myProductsMessage" class="message"></div>
+
+            <div id="myProductsGrid" class="products-grid">
+                <!-- User's products will be loaded here -->
+                <p class="loading">Loading your products...</p>
+            </div>
+        </section>
+
+        <!-- Buyer Messages Section -->
+        <section class="messages-section" id="messagesSection" style="margin-top: 3rem;">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; font-weight: 700; color: var(--text-primary);">💬 Messages from Buyers</h2>
+            
+            <div id="messagesContainer">
+                <!-- Messages will be loaded here -->
+                <p class="loading">Loading messages...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-brand">🛒 Mini Marketplace</p>
+                <p>&copy; 2025 Mini Second-Hand Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
