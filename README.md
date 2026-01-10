@@ -10,13 +10,13 @@ A modern, full-stack web application designed for buying and selling second-hand
 
 ## 📖 About
 
-This project was developed as a **BCA (Bachelor of Computer Applications) mini project** to demonstrate full-stack web development capabilities. The Mini Second-Hand Goods Marketplace addresses the growing need for sustainable shopping by providing a dedicated platform for students and community members to buy and sell used items efficiently.
+This project is a **full-stack web application** built to demonstrate modern web development capabilities and best practices. The Mini Second-Hand Goods Marketplace addresses the growing need for sustainable shopping by providing a dedicated platform for students and community members to buy and sell used items efficiently.
 
 ### Purpose
 - Enable easy listing and discovery of second-hand products
 - Facilitate direct communication between buyers and sellers
 - Promote sustainable consumption within communities
-- Provide a learning platform for web development concepts
+- Showcase full-stack development skills
 
 ### Key Learning Outcomes
 - Full-stack JavaScript development (Node.js + Express.js)
@@ -314,7 +314,7 @@ services:
 
 ## 🤝 Contributing
 
-This is an academic project, but contributions, issues, and feature requests are welcome!
+Contributions, issues, and feature requests are welcome!
 
 1. Fork the project
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
@@ -332,22 +332,7 @@ This is an academic project, but contributions, issues, and feature requests are
 
 ---
 
-## 📝 Academic Note
-
-This project was developed as part of the BCA curriculum to demonstrate:
-- Understanding of full-stack web development
-- Practical application of database management
-- Implementation of user authentication systems
-- Responsive web design principles
-- Software engineering best practices
-
-**Course**: Bachelor of Computer Applications (BCA)  
-**Project Type**: Mini Project  
-**Academic Year**: 2025-2026
-
----
-
-## 📄 License
+##  License
 
 This project is open source and available under the [MIT License](LICENSE).
 
